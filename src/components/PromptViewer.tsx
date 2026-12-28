@@ -83,7 +83,7 @@ export function PromptViewer({ prompt, variables, initialLang, slug, category }:
         <button
           type="button"
           onClick={copy}
-          className="inline-flex h-10 items-center gap-2 rounded-full bg-fg px-5 text-sm font-semibold text-bg hover:opacity-90"
+          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-fg px-5 text-sm font-semibold text-bg hover:opacity-90 sm:h-10 sm:w-auto"
         >
           {status === "copied" ? "¡Copiado!" : status === "error" ? "Seleccionado: usá Ctrl/⌘+C" : "Copiar prompt"}
         </button>
@@ -121,7 +121,7 @@ export function PromptViewer({ prompt, variables, initialLang, slug, category }:
         lang={lang}
         tabIndex={0}
         aria-label="Texto del prompt"
-        className="max-h-[32rem] overflow-auto whitespace-pre-wrap break-words bg-code-bg p-5 font-mono text-[13px] leading-relaxed text-code-fg"
+        className="max-h-[28rem] overflow-auto whitespace-pre-wrap break-words bg-code-bg p-4 font-mono text-[12.5px] leading-relaxed text-code-fg sm:max-h-[32rem] sm:p-5 sm:text-[13px]"
       >
         {text}
       </pre>

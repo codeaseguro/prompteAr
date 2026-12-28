@@ -8,8 +8,8 @@ export function PromptVisual({ slug, category, variant, preview, large = false }
   const palette = paletteFor(category, variant);
   return (
     <div aria-hidden className={`absolute inset-0 overflow-hidden ${palette.tile}`}>
-      <div className="flex h-full items-center justify-center px-[8%] pb-[18%] pt-[16%]">
-        <div className={`w-full rounded-xl border font-mono shadow-2xl shadow-black/30 backdrop-blur-sm ${palette.panel} ${large ? "text-sm" : "text-[11px]"}`}>
+      <div className={`flex h-full items-center justify-center px-[8%] ${large ? "pb-[8%] pt-[18%]" : "pb-[18%] pt-[16%]"}`}>
+        <div className={`w-full rounded-xl border font-mono shadow-2xl shadow-black/30 backdrop-blur-sm ${palette.panel} ${large ? "text-[11px] sm:text-sm" : "text-[11px]"}`}>
           <div className="flex gap-1.5 border-b border-white/15 px-3 py-2">
             <span className="size-2.5 rounded-full bg-white/50" />
             <span className="size-2.5 rounded-full bg-white/35" />

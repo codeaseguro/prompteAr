@@ -37,11 +37,11 @@ export default async function PromptPage({ params, searchParams }: { params: Par
   const path = `/prompts/${p.category}/${p.slug}`;
 
   return (
-    <div className="mx-auto flex max-w-[1400px] flex-col gap-12">
+    <div className="mx-auto flex max-w-[1400px] flex-col gap-10 sm:gap-12">
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
         {/* Columna visual */}
-        <div className="flex flex-col gap-4 lg:sticky lg:top-[88px]">
-          <div className="relative aspect-[5/4] overflow-hidden rounded-[32px] ring-1 ring-black/5 dark:ring-white/5">
+        <div className="order-2 flex min-w-0 flex-col gap-4 lg:sticky lg:top-6 lg:order-none">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] ring-1 ring-black/5 sm:aspect-[5/4] sm:rounded-[32px] dark:ring-white/5">
             <PromptVisual {...item} large />
             <div className="absolute left-4 top-4 flex gap-1.5">
               <CategoryBadge category={p.category} />
@@ -66,13 +66,13 @@ export default async function PromptPage({ params, searchParams }: { params: Par
         </div>
 
         {/* Columna de acción */}
-        <div className="flex flex-col gap-5">
+        <div className="order-1 flex min-w-0 flex-col gap-5 lg:order-none">
           {fromAI && <VoteCard slug={p.slug} category={p.category} fromAI highlight />}
           <Link href={`/?categoria=${p.category}`} className="inline-flex w-fit items-center gap-1.5 text-sm text-muted hover:text-fg">
             <ArrowLeftIcon width={16} height={16} /> {m.name}
           </Link>
           <div>
-            <h1 className="text-3xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">{p.title}</h1>
+            <h1 className="text-[28px] font-semibold leading-[1.1] tracking-tight sm:text-5xl sm:leading-[1.05]">{p.title}</h1>
             <p className="mt-3 text-lg text-muted">{p.summary}</p>
           </div>
           <div className="flex flex-wrap gap-1.5 text-xs">

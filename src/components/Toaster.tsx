@@ -21,7 +21,7 @@ export function Toaster() {
     };
   }, []);
   return (
-    <div aria-live="polite" role="status" className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4">
+    <div aria-live="polite" role="status" className="pointer-events-none fixed inset-x-0 bottom-[calc(76px+env(safe-area-inset-bottom))] z-50 flex justify-center px-4 lg:bottom-6">
       {msg && (
         <p key={msg.id} className="animate-[toast-in_.18s_ease-out] rounded-full bg-fg px-4 py-2 text-sm font-medium text-bg shadow-xl">
           {msg.text}

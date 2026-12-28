@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Gallery } from "@/components/Gallery";
 import { CATEGORY_META } from "@/lib/categories";
 import { getGalleryItems } from "@/lib/content";
-import { parseGalleryParams } from "@/lib/gallery-params";
+import { galleryQuery, parseGalleryParams } from "@/lib/gallery-params";
 import { CategorySchema } from "@/lib/schema";
 
 type Params = Promise<{ categoria: string }>;
@@ -24,7 +24,7 @@ export default async function CategoryPage({ params, searchParams }: { params: P
   return (
     <div className="mx-auto max-w-[1800px]">
       <h1 className="sr-only">Prompts de {CATEGORY_META[c.data].name}</h1>
-      <Gallery items={getGalleryItems()} initial={initial} />
+      <Gallery key={galleryQuery(initial)} items={getGalleryItems()} initial={initial} />
     </div>
   );
 }

@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { headers } from "next/headers";
-import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
+import { Suspense } from "react";
+import { BottomNav, MobileTopBar, SideNav } from "@/components/AppNav";
+import { SiteFooter } from "@/components/SiteHeader";
 import { Toaster } from "@/components/Toaster";
 import "./globals.css";
 
@@ -20,6 +22,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f7f7f5" },
     { media: "(prefers-color-scheme: dark)", color: "#0c0c10" },
@@ -57,15 +62,25 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           />
         )}
       </head>
-      <body className="flex min-h-dvh flex-col">
+      <body className="min-h-dvh">
         <a href="#contenido" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-accent-fg">
           Saltar al contenido
         </a>
-        <SiteHeader />
-        <main id="contenido" className="w-full flex-1 px-3 pt-[88px] sm:px-4">
-          {children}
-        </main>
-        <SiteFooter />
+        <Suspense>
+          <SideNav />
+        </Suspense>
+        <div className="flex min-h-dvh flex-col lg:pl-[76px] xl:pl-64">
+          <MobileTopBar />
+          <main id="contenido" className="w-full flex-1 px-3 pb-6 pt-2 sm:px-4 lg:pt-6">
+            {children}
+          </main>
+          <div className="pb-[calc(64px+env(safe-area-inset-bottom))] lg:pb-0">
+            <SiteFooter />
+          </div>
+        </div>
+        <Suspense>
+          <BottomNav />
+        </Suspense>
         <Toaster />
       </body>
     </html>

@@ -21,7 +21,7 @@ export function ThemeToggle() {
         setTheme(next);
         setCurrent(next);
       }}
-      className="grid size-10 place-items-center rounded-full bg-slate-700/60 text-white hover:bg-slate-600/70"
+      className="grid size-10 place-items-center rounded-full border border-border text-fg hover:bg-surface-2"
       aria-label={current === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
     >
       {current === "dark" ? <SunIcon /> : <MoonIcon />}

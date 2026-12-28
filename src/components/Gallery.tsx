@@ -81,6 +81,16 @@ export function Gallery({ items, initial }: { items: GalleryItem[]; initial: Gal
     if (patch.saved !== undefined && patch.saved !== f.saved) track("filtrar", { filtro: "guardados", valor: String(patch.saved) });
   }
 
+  // Pestaña "Buscar" desde otra página: llega a "/#buscar" y enfoca el buscador.
+  useEffect(() => {
+    const focusIfHash = () => {
+      if (window.location.hash === "#buscar") document.getElementById("buscar")?.focus();
+    };
+    focusIfHash();
+    window.addEventListener("hashchange", focusIfHash);
+    return () => window.removeEventListener("hashchange", focusIfHash);
+  }, []);
+
   // Búsqueda: un evento 1 s después de dejar de escribir, sólo con "hubo resultados o no".
   const hasQuery = f.q.trim().length >= 2;
   const hasResults = results.length > 0;
@@ -97,46 +107,36 @@ export function Gallery({ items, initial }: { items: GalleryItem[]; initial: Gal
   return (
     <div className="flex flex-col gap-4">
       {/* Barra de filtros */}
-      <div className="sticky top-[84px] z-30 -mx-1 rounded-[22px] border border-border bg-surface/80 p-2 shadow-lg shadow-black/5 backdrop-blur-xl">
-        <div className="flex flex-wrap items-center gap-2">
-          <label className="relative flex min-w-[200px] flex-1 items-center">
+      <div className="sticky top-2 z-30 -mx-1 rounded-[22px] border border-border bg-surface/85 p-2 shadow-lg shadow-black/5 backdrop-blur-xl lg:top-4">
+        <div className="flex items-center gap-2">
+          <label className="relative flex min-w-0 flex-1 items-center">
             <span className="sr-only">Buscar prompts</span>
             <SearchIcon className="pointer-events-none absolute left-3.5 text-muted" />
             <input
+              id="buscar"
               type="search"
+              enterKeyHint="search"
               value={f.q}
               maxLength={MAX_QUERY}
               autoComplete="off"
               onChange={(e) => update({ q: e.target.value.slice(0, MAX_QUERY) })}
-              placeholder="Buscar: recursión, docker, owasp…"
+              placeholder="Buscar prompts…"
               className="h-10 w-full rounded-full bg-surface-2 pl-10 pr-4 text-sm outline-none placeholder:text-muted focus-visible:ring-2 focus-visible:ring-ring"
             />
           </label>
 
           <button
             type="button"
-            aria-pressed={f.saved}
-            onClick={() => update({ saved: !f.saved })}
-            className={`inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-medium transition ${
-              f.saved ? "bg-fg text-bg" : "bg-surface-2 text-fg hover:bg-border"
-            }`}
-          >
-            <BookmarkIcon filled={f.saved} width={16} height={16} />
-            Guardados
-            <span className="tabular-nums opacity-60">{favorites.length}</span>
-          </button>
-
-          <button
-            type="button"
             popoverTarget="filtros"
-            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-surface-2 px-4 text-sm font-medium hover:bg-border"
+            aria-label="Filtros y orden"
+            className="relative inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-surface-2 px-3 text-sm font-medium hover:bg-border sm:px-4"
           >
             <SlidersIcon width={16} height={16} />
-            Filtros
+            <span className="hidden sm:inline">Filtros</span>
             {extraFilters > 0 && <span className="grid size-5 place-items-center rounded-full bg-accent text-[11px] text-accent-fg">{extraFilters}</span>}
           </button>
 
-          <label className="relative">
+          <label className="relative hidden sm:block">
             <span className="sr-only">Ordenar</span>
             <select
               value={f.sort}
@@ -155,7 +155,14 @@ export function Gallery({ items, initial }: { items: GalleryItem[]; initial: Gal
         </div>
 
         <div role="group" aria-label="Categoría" className="no-scrollbar mt-2 flex gap-1.5 overflow-x-auto">
-          <Chip active={!f.category} onClick={() => update({ category: null })}>
+          {f.saved && (
+            <Chip active onClick={() => update({ saved: false })}>
+              <BookmarkIcon filled width={14} height={14} />
+              Guardados <span className="opacity-60">{favorites.length}</span>
+              <XIcon width={12} height={12} />
+            </Chip>
+          )}
+          <Chip active={!f.category && !f.saved} onClick={() => update({ category: null, saved: false })}>
             Todo <span className="opacity-50">{items.length}</span>
           </Chip>
           {CATEGORIES.map((c) => (
@@ -172,13 +179,20 @@ export function Gallery({ items, initial }: { items: GalleryItem[]; initial: Gal
       <div
         id="filtros"
         popover="auto"
-        className="fixed inset-x-0 top-28 mx-auto w-[min(92vw,28rem)] rounded-3xl border border-border bg-surface p-5 text-fg shadow-2xl backdrop:bg-black/30"
+        className="fixed inset-x-0 bottom-0 top-auto m-0 max-h-[85dvh] w-full max-w-none overflow-y-auto rounded-t-3xl border border-border bg-surface p-5 pb-[calc(20px+env(safe-area-inset-bottom))] text-fg shadow-2xl backdrop:bg-black/40 sm:inset-x-0 sm:bottom-auto sm:top-28 sm:mx-auto sm:w-[min(92vw,28rem)] sm:rounded-3xl sm:pb-5"
       >
         <div className="mb-4 flex items-center justify-between">
           <h2 className="font-semibold">Filtros</h2>
           <button type="button" popoverTarget="filtros" popoverTargetAction="hide" aria-label="Cerrar" className="grid size-8 place-items-center rounded-full hover:bg-surface-2">
             <XIcon width={16} height={16} />
           </button>
+        </div>
+        <div className="sm:hidden">
+          <FilterGroup label="Ordenar">
+            {SORTS.map((s) => (
+              <Chip key={s} active={f.sort === s} onClick={() => update({ sort: s })}>{SORT_LABEL[s]}</Chip>
+            ))}
+          </FilterGroup>
         </div>
         <FilterGroup label="Nivel">
           {LEVELS.map((l) => (
@@ -211,14 +225,14 @@ export function Gallery({ items, initial }: { items: GalleryItem[]; initial: Gal
       </div>
 
       {results.length ? (
-        <div className="flex flex-col gap-12">
+        <div className="flex flex-col gap-10 sm:gap-12">
           {groups.map(({ category, items: groupItems }) => {
             const m = CATEGORY_META[category];
             return (
               <section key={category} aria-labelledby={`grupo-${category}`} className="flex flex-col gap-4">
                 <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1 px-1">
                   <div className="min-w-0">
-                    <h2 id={`grupo-${category}`} className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight">
+                    <h2 id={`grupo-${category}`} className="flex items-center gap-2.5 text-xl font-semibold tracking-tight sm:text-2xl">
                       <span aria-hidden className={`size-3 rounded-full ${m.bg}`} />
                       {m.name}
                       <span className="text-base font-normal text-muted">{groupItems.length}</span>
