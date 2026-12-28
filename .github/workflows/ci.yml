@@ -46,7 +46,7 @@ jobs:
     name: Deploy a Vercel (producción)
     needs: ci
     # Se activa al configurar la variable PRODUCTION_URL (después de cargar los secretos de Vercel).
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PRODUCTION_URL != ''
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && vars.PRODUCTION_URL != ''
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # Environment "production": permite exigir aprobación y aísla los secretos.
