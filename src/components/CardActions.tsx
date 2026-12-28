@@ -27,7 +27,7 @@ export function CardActions({ item }: { item: GalleryItem }) {
         aria-label={`Copiar prompt en ${lang === "es" ? "español" : "inglés"}`}
         title={`Copiar (${lang.toUpperCase()})`}
         onClick={async () => {
-          if (await copyPrompt(item.prompt, item.variables, lang)) {
+          if (await copyPrompt(item.prompt, item.variables, lang, { category: item.category, slug: item.slug })) {
             track("copiar", { slug: item.slug, categoria: item.category, idioma: lang, origen: "tarjeta" });
             setCopied(true);
             window.setTimeout(() => setCopied(false), 1600);

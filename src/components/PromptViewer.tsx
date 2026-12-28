@@ -3,7 +3,7 @@
 import { useId, useMemo, useRef, useState } from "react";
 import type { Lang, Variable } from "@/lib/schema";
 import { useStoredPromptLang } from "@/lib/storage";
-import { fillTemplate } from "@/lib/template";
+import { buildPromptText } from "@/lib/template";
 import { toast } from "@/lib/toast";
 import { track } from "@/lib/analytics";
 
@@ -28,7 +28,10 @@ export function PromptViewer({ prompt, variables, initialLang, slug, category }:
   const preRef = useRef<HTMLPreElement>(null);
   const baseId = useId();
 
-  const text = useMemo(() => fillTemplate(prompt[lang], variables, values, lang), [prompt, lang, variables, values]);
+  const text = useMemo(
+    () => buildPromptText(prompt[lang], variables, values, lang, { category, slug }),
+    [prompt, lang, variables, values, category, slug],
+  );
 
   function chooseLang(l: Lang) {
     setOverride(l);

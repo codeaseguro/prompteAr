@@ -1,7 +1,7 @@
 "use client";
 
 import type { Lang, Variable } from "./schema";
-import { fillTemplate } from "./template";
+import { buildPromptText } from "./template";
 import { toast } from "./toast";
 
 export async function copyText(text: string, okMessage: string): Promise<boolean> {
@@ -15,9 +15,14 @@ export async function copyText(text: string, okMessage: string): Promise<boolean
   }
 }
 
-/** Copia el prompt en el idioma elegido, con los valores por defecto de las variables. */
-export function copyPrompt(prompt: Record<Lang, string>, variables: Variable[], lang: Lang) {
-  return copyText(fillTemplate(prompt[lang], variables, {}, lang), `Prompt copiado (${lang.toUpperCase()})`);
+/** Copia el prompt en el idioma elegido, con los valores por defecto de las variables y el cierre. */
+export function copyPrompt(
+  prompt: Record<Lang, string>,
+  variables: Variable[],
+  lang: Lang,
+  ref: { category: string; slug: string },
+) {
+  return copyText(buildPromptText(prompt[lang], variables, {}, lang, ref), `Prompt copiado (${lang.toUpperCase()})`);
 }
 
 /** Comparte con la Web Share API si existe; si no, copia el enlace. Sólo URLs del propio sitio. */
