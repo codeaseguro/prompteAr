@@ -1,0 +1,27 @@
+title: De monolito enredado a monolito modular
+summary: Practicá cómo dividir un monolito en módulos con límites claros antes de pensar en microservicios - dependencias, contratos y migración incremental.
+level: avanzado
+type: proyecto
+tags: [modularidad, microservicios, acoplamiento, refactor]
+added: "2026-11-25"
+duration: 60 min
+related: [taller-ddd, patrones-de-diseno, revision-de-tradeoffs]
+learn:
+  - Detectar acoplamiento y dependencias circulares.
+  - Definir módulos por capacidad de negocio con APIs internas.
+  - Planificar una migración incremental (strangler fig).
+howTo:
+  - Describí tu sistema o usá el caso de ejemplo que propone la IA.
+  - Trabajá el ejercicio en fases y justificá cada límite.
+  - Pedí el "plan de migración" al final.
+example:
+  - role: ia
+    text: "En este e-commerce, el módulo Pedidos lee directamente la tabla usuarios y la tabla stock. ¿Qué pasa si mañana Inventario cambia su esquema? ¿Cómo debería pedirle Pedidos esa información?"
+customize:
+  - Pedí que el sistema de ejemplo esté en tu stack (Spring, Django, Rails, NestJS).
+  - Agregá restricciones reales - equipo chico, deploy semanal, sin downtime.
+variables:
+  - key: sistema
+    label: { es: Sistema, en: System }
+    default: { es: "un e-commerce con usuarios, catálogo, pedidos, pagos e inventario", en: "an e-commerce app with users, catalog, orders, payments and inventory" }
+    maxLength: 150

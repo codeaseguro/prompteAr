@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Tokens semánticos: tema claro por defecto */
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --surface-2: #f0efeb;
+  --fg: #16161a;
+  --muted: #5d5d66;
+  --border: #e3e2dd;
+  --accent: #4f46e5;
+  --accent-fg: #ffffff;
+  --code-bg: #111116;
+  --code-fg: #e9e9ef;
+  --ring: #6366f1;
+
+  --cat-logica: #d97706;
+  --cat-programacion: #2563eb;
+  --cat-arquitectura: #9333ea;
+  --cat-ciberseguridad: #dc2626;
+  --cat-devops-datos: #059669;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0c0c10;
+  --surface: #15151b;
+  --surface-2: #1d1d25;
+  --fg: #ececf1;
+  --muted: #a0a0ad;
+  --border: #2a2a34;
+  --accent: #818cf8;
+  --accent-fg: #0c0c10;
+  --code-bg: #0a0a0e;
+  --code-fg: #e9e9ef;
+  --ring: #a5b4fc;
+
+  --cat-logica: #fbbf24;
+  --cat-programacion: #60a5fa;
+  --cat-arquitectura: #c084fc;
+  --cat-ciberseguridad: #f87171;
+  --cat-devops-datos: #34d399;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-code-bg: var(--code-bg);
+  --color-code-fg: var(--code-fg);
+  --color-ring: var(--ring);
+  --color-cat-logica: var(--cat-logica);
+  --color-cat-programacion: var(--cat-programacion);
+  --color-cat-arquitectura: var(--cat-arquitectura);
+  --color-cat-ciberseguridad: var(--cat-ciberseguridad);
+  --color-cat-devops-datos: var(--cat-devops-datos);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+/* Ocultar scrollbar en filas de chips desplazables */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

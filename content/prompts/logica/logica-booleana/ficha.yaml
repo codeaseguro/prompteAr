@@ -1,0 +1,28 @@
+title: Lógica booleana y condiciones
+summary: Dominá AND, OR, NOT, tablas de verdad y condiciones compuestas - la base de cada if que vas a escribir - con ejercicios de la vida real.
+level: principiante
+type: explicador
+tags: [logica, booleanos, condiciones, tablas-de-verdad]
+added: "2026-12-23"
+order: 4
+duration: 30-45 min
+related: [pruebas-de-escritorio, pseudocodigo-paso-a-paso, acertijos-logicos]
+learn:
+  - Los operadores Y, O y NO, y cómo combinarlos.
+  - Armar tablas de verdad para verificar una condición.
+  - Simplificar condiciones (leyes de De Morgan) y evitar errores comunes.
+howTo:
+  - Respondé con verdadero/falso o escribiendo la condición.
+  - Usá la tabla de verdad para comprobar antes de responder.
+  - Pedí "otro ejemplo" con situaciones de tu vida.
+example:
+  - role: ia
+    text: "Un cine deja entrar si tenés entrada Y (sos mayor de 13 O venís con un adulto). Lucía tiene 10 años, entrada y viene sola. ¿Entra? Escribí la condición y evaluala."
+customize:
+  - Pedí ejercicios con la sintaxis de tu lenguaje (and/or/not, &&, ||, !).
+  - Agregá cortocircuito y orden de evaluación para un nivel intermedio.
+variables:
+  - key: sintaxis
+    label: { es: Sintaxis a usar, en: Syntax to use }
+    default: { es: "palabras (Y, O, NO)", en: "words (AND, OR, NOT)" }
+    maxLength: 60

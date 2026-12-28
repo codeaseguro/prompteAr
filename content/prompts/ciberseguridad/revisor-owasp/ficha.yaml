@@ -1,0 +1,27 @@
+title: Revisor de código con OWASP Top 10
+summary: Aprendé a encontrar vulnerabilidades en tu propio código usando OWASP Top 10:2025 como checklist, con explicación del riesgo y cómo corregirlo.
+level: intermedio
+type: code-review
+tags: [owasp, secure-coding, code-review, appsec]
+added: "2026-12-15"
+duration: 20-40 min
+related: [laboratorio-secure-coding, explicador-de-vulnerabilidades, revisor-de-codigo]
+learn:
+  - Las categorías de OWASP Top 10:2025 aplicadas a código real.
+  - Rastrear datos no confiables desde la entrada hasta su uso (source → sink).
+  - Priorizar hallazgos por impacto y probabilidad.
+howTo:
+  - Usalo sólo con código propio o de proyectos donde tengas permiso.
+  - Reemplazá secretos, claves y datos personales por valores ficticios antes de pegar.
+  - Intentá encontrar vos los problemas primero cuando la IA te lo pida.
+example:
+  - role: ia
+    text: "Mirá la línea 14 - el parámetro id de la URL llega a una consulta SQL armada con concatenación. Antes de que te diga la categoría, ¿qué podría mandar alguien en id para cambiar el significado de la consulta?"
+customize:
+  - Agregá el framework para recomendaciones específicas (Express, Django, Spring).
+  - Pedí foco en OWASP Top 10 para LLM si tu app usa modelos de lenguaje.
+variables:
+  - key: stack
+    label: { es: Lenguaje / framework, en: Language / framework }
+    default: { es: Node.js con Express, en: Node.js with Express }
+    maxLength: 60

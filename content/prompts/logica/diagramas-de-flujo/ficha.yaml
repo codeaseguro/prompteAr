@@ -1,0 +1,28 @@
+title: Diagramas de flujo para visualizar algoritmos
+summary: Aprendé a representar algoritmos con diagramas de flujo - inicio, procesos, decisiones y bucles - dibujados en texto o en papel, y a pasarlos a pseudocódigo.
+level: principiante
+type: ejercicios
+tags: [logica, diagramas-de-flujo, visual, algoritmos]
+added: "2026-12-23"
+order: 3
+duration: 30-45 min
+related: [pensamiento-algoritmico, pseudocodigo-paso-a-paso, pruebas-de-escritorio]
+learn:
+  - Los símbolos básicos y para qué sirve cada uno.
+  - Representar decisiones y bucles sin perderse.
+  - Pasar de diagrama a pseudocódigo y viceversa.
+howTo:
+  - Dibujá en papel o con una herramienta como draw.io y describí tu diagrama en texto.
+  - También podés escribirlo en formato Mermaid si querés.
+  - La IA revisa el flujo recorriéndolo con datos de prueba.
+example:
+  - role: ia
+    text: "Tu diagrama de la máquina expendedora tiene una decisión ¿Alcanza el dinero? con la flecha SÍ, pero no la flecha NO. ¿Qué debería pasar si el dinero no alcanza?"
+customize:
+  - Pedí que los diagramas sean en Mermaid para pegarlos en Notion o GitHub.
+  - Pedí ejercicios de procesos de tu trabajo.
+variables:
+  - key: formato
+    label: { es: Formato del diagrama, en: Diagram format }
+    default: { es: texto/ASCII, en: text/ASCII }
+    maxLength: 40

@@ -1,0 +1,31 @@
+title: Infraestructura como código con Terraform
+summary: Aprendé IaC creando infraestructura real paso a paso - providers, recursos, variables, módulos, estado remoto y seguridad de la configuración.
+level: intermedio
+type: proyecto
+tags: [terraform, iac, cloud, devops]
+added: "2026-11-28"
+duration: 60-120 min
+related: [pipeline-ci-cd, mentor-docker, revision-de-tradeoffs]
+learn:
+  - El ciclo init, plan, apply y destroy, y qué es el estado.
+  - Estructurar código con variables, outputs y módulos.
+  - Errores de seguridad comunes en IaC y cómo detectarlos.
+howTo:
+  - Usá una cuenta de práctica con alertas de presupuesto configuradas.
+  - Escribí cada archivo vos; la IA revisa y explica el plan.
+  - Destruí los recursos al terminar para no generar costos.
+example:
+  - role: ia
+    text: "Antes de aplicar, corré terraform plan y pegame la salida. ¿Cuántos recursos se crean? ¿Ves algo que quede accesible desde internet que no debería?"
+customize:
+  - Cambiá el proveedor (AWS, GCP, Azure) o usá OpenTofu.
+  - Pedí un módulo extra de escaneo estático de IaC en CI.
+variables:
+  - key: cloud
+    label: { es: Proveedor cloud, en: Cloud provider }
+    default: { es: AWS, en: AWS }
+    maxLength: 30
+  - key: objetivo
+    label: { es: Qué querés crear, en: What to build }
+    default: { es: un sitio estático con almacenamiento de objetos y CDN, en: a static website with object storage and a CDN }
+    maxLength: 120

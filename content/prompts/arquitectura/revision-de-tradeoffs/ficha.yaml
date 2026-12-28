@@ -1,0 +1,27 @@
+title: Analizador de trade-offs de arquitectura
+summary: Entrená tu criterio comparando opciones de arquitectura (SQL vs NoSQL, REST vs eventos, monolito vs microservicios) con atributos de calidad explícitos.
+level: intermedio
+type: explicador
+tags: [trade-offs, atributos-de-calidad, decisiones, arquitectura]
+added: "2026-11-25"
+duration: 20-30 min
+related: [escritor-de-adr, entrevista-system-design, monolito-modular]
+learn:
+  - Evaluar opciones según atributos de calidad (rendimiento, disponibilidad, seguridad, costo, mantenibilidad).
+  - Reconocer que no hay "la mejor" opción sin contexto.
+  - Argumentar una decisión frente a otras personas.
+howTo:
+  - Escribí la disyuntiva y tu contexto.
+  - Primero vas a dar tu opinión; después la IA la contrasta.
+  - Pedí "abogado del diablo" para defender la opción que descartaste.
+example:
+  - role: ia
+    text: Antes de comparar REST y mensajería con eventos, ¿qué es más importante en tu caso - que el usuario vea la respuesta al instante o que el sistema siga funcionando si un servicio se cae?
+customize:
+  - Pedí una matriz de decisión con pesos.
+  - Pedí casos reales públicos de empresas que eligieron cada opción.
+variables:
+  - key: dilema
+    label: { es: Dilema, en: Dilemma }
+    default: { es: REST síncrono vs mensajería con eventos, en: synchronous REST vs event-driven messaging }
+    maxLength: 120

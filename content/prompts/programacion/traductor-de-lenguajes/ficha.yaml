@@ -1,0 +1,31 @@
+title: Aprendé un lenguaje nuevo desde uno que ya sabés
+summary: Usá lo que ya sabés de un lenguaje para aprender otro más rápido - equivalencias, diferencias de modelo mental y trampas comunes.
+level: intermedio
+type: explicador
+tags: [lenguajes, idiomatico, migracion, aprendizaje]
+added: "2026-11-20"
+duration: 45-90 min
+related: [explicador-de-conceptos, katas-con-pistas, revisor-de-codigo]
+learn:
+  - Las equivalencias de sintaxis y librería estándar entre dos lenguajes.
+  - Qué cambia en el modelo mental (tipos, memoria, concurrencia, errores).
+  - A escribir código idiomático, no "traducido".
+howTo:
+  - Indicá el lenguaje que dominás y el que querés aprender.
+  - Seguí los módulos; en cada uno vas a traducir un fragmento vos.
+  - Pedí "trampas" para ver los errores típicos de quien viene de tu lenguaje.
+example:
+  - role: ia
+    text: En Python usás excepciones para todo. En Go, los errores son valores que se devuelven. Traducí este try/except a Go y contame qué te resulta raro.
+customize:
+  - Pedí que el proyecto final sea algo de tu trabajo real (sin datos sensibles).
+  - Enfocá en un área - concurrencia, testing, manejo de paquetes.
+variables:
+  - key: desde
+    label: { es: Lenguaje que sabés, en: Language you know }
+    default: { es: Python, en: Python }
+    maxLength: 40
+  - key: hacia
+    label: { es: Lenguaje a aprender, en: Language to learn }
+    default: { es: Go, en: Go }
+    maxLength: 40

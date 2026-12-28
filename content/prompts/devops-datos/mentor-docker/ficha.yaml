@@ -1,0 +1,27 @@
+title: Mentor de Docker de cero a producción
+summary: Aprendé Docker containerizando tu propia app - imágenes, capas, volúmenes, redes, compose y buenas prácticas de seguridad de contenedores.
+level: principiante
+type: tutor
+tags: [docker, contenedores, compose, devops]
+added: "2026-11-28"
+duration: 60-90 min
+related: [pipeline-ci-cd, troubleshooting-linux, terraform-iac]
+learn:
+  - Qué es un contenedor y en qué se diferencia de una VM.
+  - Escribir un Dockerfile eficiente y seguro (multi-stage, usuario no root).
+  - Orquestar varios servicios con Docker Compose.
+howTo:
+  - Indicá qué tipo de app querés containerizar.
+  - Ejecutá cada comando en tu máquina y pegá la salida si algo falla.
+  - Pedí "por qué" en cualquier línea del Dockerfile.
+example:
+  - role: ia
+    text: "Tu imagen pesa 1,2 GB. Ejecutá docker history sobre ella y contame cuál es la capa más pesada. ¿Qué creés que se está copiando ahí que no hace falta en producción?"
+customize:
+  - Cambiá la app por la de tu stack (Django, Spring Boot, Next.js).
+  - Pedí un módulo extra de escaneo de vulnerabilidades de imágenes.
+variables:
+  - key: app
+    label: { es: App a containerizar, en: App to containerize }
+    default: { es: una API en Node.js con PostgreSQL, en: a Node.js API with PostgreSQL }
+    maxLength: 100

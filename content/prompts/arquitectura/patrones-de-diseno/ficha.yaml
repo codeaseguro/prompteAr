@@ -1,0 +1,31 @@
+title: Patrones de diseño aplicados a problemas reales
+summary: Aprendé patrones (Strategy, Observer, Adapter, Factory y más) descubriéndolos a partir de código con problemas, no memorizando diagramas UML.
+level: intermedio
+type: ejercicios
+tags: [patrones, solid, oop, refactor]
+added: "2026-11-25"
+duration: 30-60 min por patrón
+related: [revisor-de-codigo, monolito-modular, escritor-de-adr]
+learn:
+  - Reconocer el problema que resuelve cada patrón.
+  - Aplicar un patrón con un refactor incremental.
+  - Cuándo un patrón agrega complejidad innecesaria.
+howTo:
+  - Elegí un patrón o dejá que la IA elija según tu nivel.
+  - Primero vas a recibir código con un problema; intentá identificarlo vos.
+  - Refactorizá y pegá tu versión para revisión.
+example:
+  - role: ia
+    text: Este calculador de envíos tiene un if/else de 8 ramas por tipo de transporte, y cada mes se agrega uno nuevo. ¿Qué principio SOLID se está violando y qué te duele cuando hay que agregar "dron"?
+customize:
+  - Pedí ejemplos de tu dominio (e-commerce, salud, fintech).
+  - Pedí el mismo patrón en estilo funcional, no orientado a objetos.
+variables:
+  - key: patron
+    label: { es: Patrón, en: Pattern }
+    default: { es: Strategy, en: Strategy }
+    maxLength: 40
+  - key: lenguaje
+    label: { es: Lenguaje, en: Language }
+    default: { es: TypeScript, en: TypeScript }
+    maxLength: 40

@@ -1,0 +1,27 @@
+title: Modelado de datos - del negocio al esquema
+summary: Diseñá un modelo de datos a partir de requisitos reales - entidades, relaciones, normalización, índices y cuándo desnormalizar o usar NoSQL.
+level: intermedio
+type: proyecto
+tags: [modelado, bases-de-datos, normalizacion, nosql]
+added: "2026-11-28"
+duration: 45-60 min
+related: [tutor-sql, taller-ddd, revision-de-tradeoffs]
+learn:
+  - Pasar de requisitos de negocio a un diagrama entidad-relación.
+  - Normalizar hasta 3FN y saber cuándo romperla.
+  - Elegir índices según los patrones de acceso.
+howTo:
+  - Describí el negocio o usá el que propone la IA.
+  - Proponé vos las entidades primero.
+  - Al final pedí el DDL y las consultas principales.
+example:
+  - role: ia
+    text: "Dijiste que un pedido tiene producto, cantidad y precio. ¿Qué pasa con los pedidos viejos si mañana cambia el precio del producto? ¿Dónde debería guardarse el precio?"
+customize:
+  - Pedí la versión en un modelo documental (MongoDB) o clave-valor y compará.
+  - Agregá requisitos de privacidad (datos personales, retención, borrado).
+variables:
+  - key: negocio
+    label: { es: Negocio, en: Business }
+    default: { es: "una plataforma de cursos online con alumnos, docentes e inscripciones", en: "an online course platform with students, teachers and enrollments" }
+    maxLength: 150

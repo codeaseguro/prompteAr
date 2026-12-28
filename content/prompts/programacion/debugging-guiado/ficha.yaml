@@ -1,0 +1,29 @@
+title: Debugging guiado paso a paso
+summary: Aprendé a depurar con método científico - la IA te ayuda a formular hipótesis y aislar el bug en vez de arreglarlo por vos.
+level: principiante
+type: tutor
+tags: [debugging, errores, testing, metodo]
+added: "2026-11-20"
+duration: 15-40 min
+related: [tutor-socratico, revisor-de-codigo, troubleshooting-linux]
+learn:
+  - Leer mensajes de error y stack traces sin miedo.
+  - Formular hipótesis y diseñar experimentos para validarlas.
+  - Reducir un bug a un caso mínimo reproducible.
+howTo:
+  - Pegá el prompt y después tu código, el error y qué esperabas que pasara.
+  - No compartas secretos, tokens ni datos personales en el código.
+  - Seguí las preguntas; la IA sólo te da el arreglo cuando encontraste la causa.
+example:
+  - role: tu
+    text: "Mi función devuelve undefined y no entiendo por qué."
+  - role: ia
+    text: Vamos por partes. ¿Qué valor esperabas y en qué línea creés que se pierde? Agregá un console.log justo antes del return y contame qué imprime.
+customize:
+  - Pedile que te enseñe a usar el debugger de tu editor en lugar de prints.
+  - Pedí que al final te deje un test que hubiera detectado el bug.
+variables:
+  - key: lenguaje
+    label: { es: Lenguaje o stack, en: Language or stack }
+    default: { es: JavaScript (Node.js), en: JavaScript (Node.js) }
+    maxLength: 60

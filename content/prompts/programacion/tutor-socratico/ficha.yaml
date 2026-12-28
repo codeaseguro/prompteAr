@@ -1,0 +1,37 @@
+title: Tutor socrático de fundamentos
+summary: La IA te enseña fundamentos de programación haciéndote preguntas, sin darte la respuesta, hasta que llegás vos a la solución.
+level: principiante
+type: tutor
+tags: [fundamentos, logica, variables, bucles]
+added: "2026-11-20"
+duration: 30-60 min
+related: [explicador-de-conceptos, pseudocodigo-paso-a-paso, debugging-guiado]
+learn:
+  - Variables, condicionales, bucles y funciones desde cero.
+  - A razonar un problema antes de escribir código.
+  - A detectar tus propios errores conceptuales.
+howTo:
+  - Elegí el lenguaje y el tema en las variables.
+  - Copiá el prompt y pegalo en una conversación nueva.
+  - Respondé con tus palabras aunque no estés seguro; equivocarse es parte del método.
+  - Pedí "resumen" al final para llevarte los conceptos clave.
+example:
+  - role: ia
+    text: Antes de escribir código, ¿qué creés que pasa con el valor de una variable cuando le asignás uno nuevo?
+  - role: tu
+    text: Creo que se suman los dos valores.
+  - role: ia
+    text: Buena hipótesis. Probemos mentalmente con x = 3 y después x = 5. Si se sumaran, ¿cuánto valdría x? ¿Y cómo podrías comprobarlo con un print?
+customize:
+  - Cambiá el tema por funciones, listas, recursión u objetos.
+  - Pedile que use analogías de un área que te guste (cocina, fútbol, música).
+  - Agregá "máximo 3 líneas por respuesta" si querés un ritmo más rápido.
+variables:
+  - key: lenguaje
+    label: { es: Lenguaje, en: Language }
+    default: { es: Python, en: Python }
+    maxLength: 40
+  - key: tema
+    label: { es: Tema, en: Topic }
+    default: { es: variables y bucles, en: variables and loops }
+    maxLength: 80

@@ -1,0 +1,27 @@
+title: Taller de Domain-Driven Design con event storming
+summary: Modelá un dominio real con la IA como facilitadora - eventos, comandos, agregados, bounded contexts y lenguaje ubicuo.
+level: avanzado
+type: proyecto
+tags: [ddd, event-storming, bounded-contexts, modelado]
+added: "2026-11-25"
+duration: 60-90 min
+related: [monolito-modular, escritor-de-adr, modelado-de-datos]
+learn:
+  - Descubrir el dominio a partir de eventos de negocio.
+  - Identificar agregados, invariantes y bounded contexts.
+  - Construir un lenguaje ubicuo con definiciones precisas.
+howTo:
+  - Elegí un dominio que conozcas (o uno de ejemplo).
+  - La IA facilita en fases; vos proponés eventos y conceptos.
+  - Al final pedí el "mapa de contextos" y el glosario.
+example:
+  - role: ia
+    text: "Fase 1 - escribí todos los eventos que se te ocurran, en pasado, para una clínica veterinaria. Ejemplo: TurnoReservado. No ordenes todavía, cantidad antes que calidad."
+customize:
+  - Pedí que la IA haga de "experto/a de negocio" que responde dudas del dominio.
+  - Al final, pedí un esqueleto de código del agregado principal.
+variables:
+  - key: dominio
+    label: { es: Dominio, en: Domain }
+    default: { es: una clínica veterinaria con turnos y pagos, en: a veterinary clinic with appointments and payments }
+    maxLength: 120

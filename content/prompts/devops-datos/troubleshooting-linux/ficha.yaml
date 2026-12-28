@@ -1,0 +1,29 @@
+title: Troubleshooting en Linux con incidentes simulados
+summary: Resolvé incidentes simulados (disco lleno, servicio caído, CPU al 100%, permisos) aprendiendo los comandos y el razonamiento de un SRE.
+level: intermedio
+type: ejercicios
+tags: [linux, sre, troubleshooting, terminal]
+added: "2026-11-28"
+duration: 20-40 min por incidente
+related: [mentor-docker, debugging-guiado, pipeline-ci-cd]
+learn:
+  - Una metodología de diagnóstico (USE - utilización, saturación, errores).
+  - Comandos clave - ps, top, df, du, journalctl, ss, lsof, chmod.
+  - Escribir un postmortem sin culpables.
+howTo:
+  - La IA hace de "servidor" - vos escribís comandos y ella devuelve salidas simuladas.
+  - Pensá en voz alta qué buscás con cada comando.
+  - Al resolver, pedí el postmortem.
+example:
+  - role: ia
+    text: "Alerta - la API devuelve 500 desde hace 10 minutos. Estás conectado por SSH al servidor web. ¿Cuál es tu primer comando y qué esperás ver?"
+  - role: tu
+    text: systemctl status api
+customize:
+  - Elegí la distro (Ubuntu, RHEL, Alpine).
+  - Pedí incidentes de seguridad (proceso sospechoso, logins fallidos) desde el lado defensivo.
+variables:
+  - key: distro
+    label: { es: Distribución, en: Distribution }
+    default: { es: Ubuntu Server, en: Ubuntu Server }
+    maxLength: 40

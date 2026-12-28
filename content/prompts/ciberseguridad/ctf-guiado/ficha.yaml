@@ -1,0 +1,33 @@
+title: CTF guiado por pistas
+summary: Un compañero de CTF que te enseña la metodología sin resolverte el reto - reconocimiento, hipótesis, pistas graduales y writeup final.
+level: intermedio
+type: ctf
+tags: [ctf, pentesting, metodologia, writeups]
+added: "2026-12-15"
+duration: 30-120 min
+related: [explicador-de-vulnerabilidades, preparacion-certificaciones, troubleshooting-linux]
+learn:
+  - Una metodología repetible para retos de CTF.
+  - A documentar lo que probás y por qué.
+  - A escribir un writeup claro para tu portfolio.
+howTo:
+  - Usalo sólo en plataformas de CTF, laboratorios propios o entornos con autorización.
+  - Contá la categoría del reto y lo que ya probaste.
+  - Pedí "pista" cuando te trabes; la IA no te va a dar la flag.
+example:
+  - role: tu
+    text: Tengo un reto web, hay un login y nada más.
+  - role: ia
+    text: Buen punto de partida. ¿Qué revisaste del lado del cliente - código fuente, cookies, peticiones en la pestaña de red? Anotá todo lo que te llame la atención y contame.
+customize:
+  - Indicá la plataforma de práctica (picoCTF, Hack The Box, TryHackMe, OverTheWire).
+  - Pedí que te recomiende retos parecidos para practicar la misma técnica.
+variables:
+  - key: categoria
+    label: { es: Categoría del reto, en: Challenge category }
+    default: { es: web, en: web }
+    maxLength: 40
+  - key: plataforma
+    label: { es: Plataforma, en: Platform }
+    default: { es: picoCTF, en: picoCTF }
+    maxLength: 60

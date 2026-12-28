@@ -1,0 +1,31 @@
+title: Diseñá tu pipeline de CI/CD
+summary: Construí un pipeline de integración y entrega continua paso a paso - tests, lint, build, seguridad de la cadena de suministro y despliegue.
+level: intermedio
+type: proyecto
+tags: [ci-cd, github-actions, automatizacion, supply-chain]
+added: "2026-11-28"
+duration: 45-90 min
+related: [mentor-docker, terraform-iac, laboratorio-secure-coding]
+learn:
+  - Las etapas de un pipeline y por qué van en ese orden.
+  - Proteger el pipeline - permisos mínimos, secretos, acciones fijadas.
+  - Estrategias de despliegue (blue/green, canary, rollback).
+howTo:
+  - Indicá tu repositorio de ejemplo y la herramienta de CI.
+  - Escribí cada etapa del YAML vos; la IA revisa.
+  - Probalo en un repositorio de práctica, no en producción.
+example:
+  - role: ia
+    text: Tu workflow tiene permissions write-all. ¿Qué podría hacer un paso comprometido de una acción de terceros con esos permisos? ¿Qué permisos mínimos necesita realmente tu job de tests?
+customize:
+  - Cambiá la herramienta - GitLab CI, Jenkins, Azure DevOps.
+  - Agregá despliegue a un cloud específico.
+variables:
+  - key: herramienta
+    label: { es: Herramienta de CI, en: CI tool }
+    default: { es: GitHub Actions, en: GitHub Actions }
+    maxLength: 40
+  - key: proyecto
+    label: { es: Proyecto, en: Project }
+    default: { es: una app web en Node.js, en: a Node.js web app }
+    maxLength: 100

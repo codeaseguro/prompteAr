@@ -1,0 +1,27 @@
+title: Revisor de código como un senior
+summary: Recibí un code review honesto y didáctico - legibilidad, diseño, tests y seguridad - con explicaciones de por qué y prioridades claras.
+level: intermedio
+type: code-review
+tags: [code-review, clean-code, refactor, buenas-practicas]
+added: "2026-11-20"
+duration: 15-30 min
+related: [revisor-owasp, debugging-guiado, patrones-de-diseno]
+learn:
+  - Qué mira un revisor senior y en qué orden.
+  - Distinguir problemas bloqueantes de sugerencias de estilo.
+  - Refactorizar con pasos chicos y seguros.
+howTo:
+  - Pegá el prompt y luego el código (idealmente menos de 300 líneas).
+  - Contá brevemente qué hace y en qué contexto corre.
+  - Aplicá los cambios vos y pedí una segunda ronda.
+example:
+  - role: ia
+    text: "Bloqueante - la función procesarPedido hace validación, cálculo y persistencia a la vez. ¿Qué pasaría con tus tests si la base de datos no está disponible? Pensá cómo separarías esas responsabilidades."
+customize:
+  - Indicá la guía de estilo de tu equipo o el linter que usan.
+  - Pedí foco en un aspecto - performance, testabilidad o nombres.
+variables:
+  - key: lenguaje
+    label: { es: Lenguaje / framework, en: Language / framework }
+    default: { es: TypeScript, en: TypeScript }
+    maxLength: 60

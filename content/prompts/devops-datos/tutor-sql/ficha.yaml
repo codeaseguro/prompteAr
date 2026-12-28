@@ -1,0 +1,27 @@
+title: Tutor de SQL con ejercicios progresivos
+summary: Aprendé SQL resolviendo consultas sobre una base de ejemplo - SELECT, JOINs, agregaciones, subconsultas, funciones de ventana e índices.
+level: principiante
+type: ejercicios
+tags: [sql, bases-de-datos, joins, consultas]
+added: "2026-11-28"
+duration: 30-60 min
+related: [modelado-de-datos, katas-con-pistas, explicador-de-conceptos]
+learn:
+  - Escribir consultas SQL de lo básico a lo avanzado.
+  - Leer un plan de ejecución y entender índices.
+  - Evitar errores típicos (JOINs que duplican filas, NULLs).
+howTo:
+  - La IA te da el esquema y datos de ejemplo para crear en tu motor.
+  - Escribí la consulta vos antes de ver cualquier solución.
+  - Pedí "más difícil" o "repaso" según cómo te vaya.
+example:
+  - role: ia
+    text: "Ejercicio 4 - listá los clientes que nunca hicieron un pedido. Pista de nivel 1 - pensá qué tipo de JOIN conserva las filas de la izquierda aunque no haya coincidencia."
+customize:
+  - Cambiá el motor (PostgreSQL, MySQL, SQLite, SQL Server).
+  - Pedí un dataset de tu dominio (ventas, salud, deportes).
+variables:
+  - key: motor
+    label: { es: Motor de base de datos, en: Database engine }
+    default: { es: PostgreSQL, en: PostgreSQL }
+    maxLength: 40

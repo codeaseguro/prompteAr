@@ -1,0 +1,28 @@
+title: Acertijos lógicos para pensar como programador
+summary: Problemas de lógica, patrones y secuencias de dificultad creciente que entrenan la forma de pensar que después vas a usar al programar.
+level: principiante
+type: ejercicios
+tags: [logica, acertijos, patrones, resolucion-de-problemas]
+added: "2026-12-23"
+order: 6
+duration: 15-30 min por sesión
+related: [pensamiento-algoritmico, logica-booleana, katas-con-pistas]
+learn:
+  - Reconocer patrones y generalizarlos en una regla.
+  - Resolver problemas por casos, por descarte y hacia atrás.
+  - Explicar tu razonamiento paso a paso, como en un algoritmo.
+howTo:
+  - Resolvé con papel y lápiz; no hace falta computadora.
+  - Explicá cómo llegaste a la respuesta, no sólo la respuesta.
+  - Pedí "pista" o "más difícil" según cómo vayas.
+example:
+  - role: ia
+    text: "Secuencia - 2, 6, 12, 20, 30, ?. ¿Qué número sigue? Más importante, ¿podés escribir la regla para obtener el número en la posición n?"
+customize:
+  - Pedí acertijos temáticos (detectives, viajes, juegos de mesa).
+  - Pedí que cada acertijo termine con su versión en pseudocódigo.
+variables:
+  - key: nivel
+    label: { es: Nivel inicial, en: Starting level }
+    default: { es: fácil, en: easy }
+    maxLength: 30

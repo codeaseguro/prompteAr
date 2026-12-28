@@ -1,0 +1,31 @@
+title: Explicador de vulnerabilidades y su mitigación
+summary: Entendé una vulnerabilidad (XSS, SQLi, SSRF, IDOR, CSRF y más) - por qué ocurre, cómo se ve en código, cómo se previene y cómo se testea.
+level: principiante
+type: explicador
+tags: [vulnerabilidades, xss, sqli, ssrf, idor]
+added: "2026-12-15"
+duration: 15-30 min
+related: [revisor-owasp, laboratorio-secure-coding, ctf-guiado]
+learn:
+  - La causa raíz de una vulnerabilidad, no sólo el nombre.
+  - Reconocer el patrón inseguro en código.
+  - Aplicar la defensa correcta (y evitar las falsas defensas).
+howTo:
+  - Elegí la vulnerabilidad y tu lenguaje.
+  - Respondé la pregunta de cada sección antes de seguir.
+  - Pedí "falsas defensas" para ver qué NO funciona.
+example:
+  - role: ia
+    text: "Un IDOR pasa cuando la app confía en un identificador que manda el usuario sin verificar que le pertenece. Ejemplo - GET /facturas/1043. ¿Qué chequeo falta en el servidor?"
+customize:
+  - Pedí una analogía no técnica para explicárselo a tu equipo.
+  - Pedí casos públicos conocidos y qué aprendimos de ellos.
+variables:
+  - key: vulnerabilidad
+    label: { es: Vulnerabilidad, en: Vulnerability }
+    default: { es: Cross-Site Scripting (XSS), en: Cross-Site Scripting (XSS) }
+    maxLength: 80
+  - key: lenguaje
+    label: { es: Lenguaje / framework, en: Language / framework }
+    default: { es: JavaScript y React, en: JavaScript and React }
+    maxLength: 60

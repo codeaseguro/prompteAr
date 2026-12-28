@@ -1,0 +1,28 @@
+title: Pruebas de escritorio - seguí el algoritmo como una computadora
+summary: Entrená la habilidad más subestimada - ejecutar un algoritmo a mano con una tabla de seguimiento para predecir qué hace y encontrar errores.
+level: principiante
+type: ejercicios
+tags: [logica, prueba-de-escritorio, trazas, bucles]
+added: "2026-12-23"
+order: 5
+duration: 20-40 min
+related: [pseudocodigo-paso-a-paso, logica-booleana, debugging-guiado]
+learn:
+  - Construir una tabla de seguimiento (traza) con el valor de cada variable.
+  - Predecir la salida de un algoritmo antes de ejecutarlo.
+  - Encontrar errores de "uno de más o de menos" en bucles.
+howTo:
+  - Tené a mano papel o una hoja de cálculo para armar la tabla.
+  - Completá la tabla vos y pegala como texto.
+  - La IA te dice en qué fila te desviaste, no la tabla entera.
+example:
+  - role: ia
+    text: "i = 1, suma = 0. Mientras i <= 4 - suma = suma + i, i = i + 2. Armá la tabla con columnas i, suma y condición. ¿Cuántas vueltas da el bucle?"
+customize:
+  - Pedí algoritmos con bucles anidados cuando te sientas cómodo.
+  - Pedí los ejercicios en código real (Python, JavaScript) en vez de pseudocódigo.
+variables:
+  - key: formato
+    label: { es: Formato del código, en: Code format }
+    default: { es: pseudocódigo, en: pseudocode }
+    maxLength: 40

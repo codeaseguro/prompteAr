@@ -1,0 +1,31 @@
+title: Preparación para certificaciones de seguridad
+summary: Un plan de estudio y simulacros de preguntas para certificaciones como Security+, eJPT o CEH, con explicación de cada respuesta.
+level: principiante
+type: ejercicios
+tags: [certificaciones, security-plus, estudio, examen]
+added: "2026-12-15"
+duration: 30 min por sesión
+related: [ctf-guiado, explicador-de-vulnerabilidades, threat-modeling-stride]
+learn:
+  - Un plan de estudio realista según tu tiempo disponible.
+  - Los dominios del examen y cómo se preguntan.
+  - Por qué cada opción es correcta o incorrecta.
+howTo:
+  - Elegí la certificación y cuántas horas por semana tenés.
+  - Arrancá con el diagnóstico de 10 preguntas.
+  - Repetí sesiones de simulacro enfocadas en tus dominios débiles.
+example:
+  - role: ia
+    text: "Pregunta 3 - un empleado recibe un mail que parece de RR.HH. pidiendo que confirme su contraseña en un link. ¿Qué tipo de ataque es y cuál es el mejor control para reducir el riesgo? A) ... B) ... C) ... D) ..."
+customize:
+  - Pedí flashcards de los conceptos que fallaste.
+  - Pedí preguntas de escenario más largas, como en el examen real.
+variables:
+  - key: certificacion
+    label: { es: Certificación, en: Certification }
+    default: { es: CompTIA Security+, en: CompTIA Security+ }
+    maxLength: 60
+  - key: horas
+    label: { es: Horas por semana, en: Hours per week }
+    default: { es: "6", en: "6" }
+    maxLength: 10

@@ -1,0 +1,27 @@
+title: Escribí tu primer ADR (Architecture Decision Record)
+summary: Aprendé a documentar decisiones de arquitectura - contexto, opciones, consecuencias - con una IA que te repregunta hasta que el ADR esté sólido.
+level: intermedio
+type: tutor
+tags: [adr, documentacion, decisiones, arquitectura]
+added: "2026-11-25"
+duration: 20-40 min
+related: [revision-de-tradeoffs, entrevista-system-design, taller-ddd]
+learn:
+  - La estructura de un ADR y para qué sirve cada sección.
+  - Explicitar drivers, restricciones y alternativas descartadas.
+  - Escribir consecuencias honestas (también las negativas).
+howTo:
+  - Describí la decisión que tenés que tomar (o una pasada).
+  - Respondé las preguntas; la IA arma el ADR con tus respuestas.
+  - Pedí una "revisión crítica" del ADR final.
+example:
+  - role: ia
+    text: Decís que eligieron PostgreSQL "porque es mejor". ¿Mejor en qué dimensión, para este caso? ¿Qué alternativas se evaluaron y qué las descartó?
+customize:
+  - Pedí el formato de tu empresa (MADR, Nygard, Y-statements).
+  - Pedí que genere también el ADR que reemplazaría a este en el futuro.
+variables:
+  - key: decision
+    label: { es: Decisión, en: Decision }
+    default: { es: elegir la base de datos para un nuevo servicio, en: choosing the database for a new service }
+    maxLength: 150

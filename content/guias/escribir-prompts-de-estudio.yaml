@@ -1,0 +1,19 @@
+title: Cómo escribir tus propios prompts de estudio
+summary: La anatomía de un buen prompt de aprendizaje - rol, objetivo, reglas pedagógicas, formato y cierre - con una plantilla para copiar.
+sections:
+  - heading: Anatomía
+    bullets:
+      - Rol - quién es la IA (tutor socrático, entrevistador, revisor senior).
+      - Objetivo - qué querés poder hacer al terminar, no sólo el tema.
+      - Reglas pedagógicas - no dar la respuesta, una pregunta por vez, pistas graduales.
+      - Formato - cómo presentar ejercicios, cómo revisar tu respuesta.
+      - Cierre - resumen, checklist, próximos pasos.
+      - Límites - éticos y de privacidad cuando el tema lo requiere.
+  - heading: Plantilla
+    paragraphs:
+      - "Actuá como [rol]. Quiero aprender [tema] para poder [objetivo]. Mi nivel es [nivel]. Reglas - 1) no me des la respuesta de entrada, 2) una pregunta por vez, 3) si me trabo dos veces dame una pista, 4) al escribir resumen, listá lo que vimos y 3 ejercicios. Empezá preguntándome qué sé."
+  - heading: Errores comunes
+    bullets:
+      - Pedir todo en un solo mensaje - la IA te va a dar un ensayo en vez de un diálogo.
+      - No decir tu nivel - las explicaciones salen demasiado básicas o demasiado densas.
+      - No pedir verificación - sin ejercicios, es fácil creer que entendiste.

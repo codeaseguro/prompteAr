@@ -1,0 +1,32 @@
+title: Pensamiento algorítmico desde cero
+summary: Aprendé a descomponer cualquier problema en pasos claros y ordenados, usando situaciones cotidianas y sin escribir una línea de código.
+level: principiante
+type: tutor
+tags: [logica, algoritmos, descomposicion, sin-codigo]
+added: "2026-12-23"
+order: 1
+duration: 30-45 min
+related: [pseudocodigo-paso-a-paso, diagramas-de-flujo, acertijos-logicos]
+learn:
+  - Qué es un algoritmo y por qué tiene que ser preciso y finito.
+  - Descomponer un problema grande en subproblemas.
+  - Detectar pasos ambiguos, faltantes o en el orden incorrecto.
+howTo:
+  - No necesitás saber programar ni instalar nada.
+  - Copiá el prompt y respondé con tus palabras.
+  - Cuando la IA "ejecute" tus instrucciones al pie de la letra, mirá dónde falla.
+example:
+  - role: ia
+    text: "Imaginá que soy un robot que sólo hace exactamente lo que le decís. Dame las instrucciones para preparar un té."
+  - role: tu
+    text: Calentar agua, poner el saquito en la taza, servir el agua.
+  - role: ia
+    text: Tomo la pava vacía y la caliento. ¿Qué paso faltó? ¿Y cómo sé cuándo el agua está lista?
+customize:
+  - Cambiá el contexto - recetas, juegos, rutinas del trabajo.
+  - Pedí que al final te muestre cómo se vería tu algoritmo en un lenguaje real.
+variables:
+  - key: contexto
+    label: { es: Contexto de los ejemplos, en: Example context }
+    default: { es: tareas de la vida cotidiana, en: everyday tasks }
+    maxLength: 80

@@ -1,0 +1,35 @@
+title: Simulacro de entrevista de system design
+summary: Una entrevista realista de diseño de sistemas - requisitos, estimaciones, diseño de alto nivel, cuellos de botella - con feedback tipo rúbrica al final.
+level: avanzado
+type: entrevista
+tags: [system-design, escalabilidad, entrevistas, distribuidos]
+added: "2026-11-25"
+duration: 45-60 min
+related: [revision-de-tradeoffs, escritor-de-adr, katas-con-pistas]
+learn:
+  - Estructurar una entrevista de system design en fases.
+  - Hacer estimaciones de capacidad (QPS, almacenamiento, ancho de banda).
+  - Justificar decisiones con trade-offs, no con modas.
+howTo:
+  - Elegí el sistema a diseñar y tu nivel objetivo (junior, semi senior, senior).
+  - Respondé como en una entrevista real; pensá en voz alta.
+  - Escribí "feedback" para terminar y recibir la evaluación.
+example:
+  - role: ia
+    text: Diseñemos un acortador de URLs. Tenés 45 minutos. ¿Qué preguntas me harías antes de dibujar nada?
+  - role: tu
+    text: ¿Cuántas URLs nuevas por día y cuántas lecturas? ¿Las URLs expiran?
+  - role: ia
+    text: "100 millones de lecturas por día, relación 100 a 1 lectura/escritura, sin expiración. Con eso, estimá QPS de escritura y almacenamiento a 5 años."
+customize:
+  - Cambiá el sistema - feed de noticias, chat, sistema de pagos, rate limiter.
+  - Pedí que el entrevistador sea más exigente o que interrumpa como en la vida real.
+variables:
+  - key: sistema
+    label: { es: Sistema a diseñar, en: System to design }
+    default: { es: un acortador de URLs, en: a URL shortener }
+    maxLength: 80
+  - key: seniority
+    label: { es: Nivel objetivo, en: Target level }
+    default: { es: semi senior, en: mid-level }
+    maxLength: 30

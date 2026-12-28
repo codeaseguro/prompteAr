@@ -1,0 +1,27 @@
+title: Threat modeling con STRIDE
+summary: Modelá amenazas de tu propia aplicación - diagrama de flujo de datos, fronteras de confianza, STRIDE por componente y mitigaciones priorizadas.
+level: intermedio
+type: proyecto
+tags: [threat-modeling, stride, diseno-seguro, appsec]
+added: "2026-12-15"
+duration: 45-60 min
+related: [revisor-owasp, revision-de-tradeoffs, laboratorio-secure-coding]
+learn:
+  - Dibujar un DFD con fronteras de confianza.
+  - Aplicar STRIDE a cada elemento del sistema.
+  - Priorizar amenazas y convertirlas en tareas de backlog.
+howTo:
+  - Describí tu aplicación (componentes, usuarios, datos).
+  - Proponé vos las amenazas primero; la IA completa y desafía.
+  - Al final pedí la tabla de amenazas para tu backlog.
+example:
+  - role: ia
+    text: "Entre el navegador y tu API hay una frontera de confianza. Pensando en la S de STRIDE (Spoofing) - ¿cómo sabe tu API que la petición viene realmente del usuario que dice ser?"
+customize:
+  - Usá LINDDUN si te interesa más la privacidad.
+  - Pedí que mapee cada mitigación con una categoría de OWASP Top 10.
+variables:
+  - key: sistema
+    label: { es: Sistema, en: System }
+    default: { es: una app web de turnos médicos con login y panel de administración, en: a medical appointments web app with login and an admin panel }
+    maxLength: 150

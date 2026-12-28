@@ -1,0 +1,31 @@
+title: Laboratorio de secure coding - construir seguro desde el diseño
+summary: Construí una pequeña funcionalidad paso a paso aplicando seguridad por diseño - validación, autenticación, autorización, secretos, logs y tests de seguridad.
+level: avanzado
+type: proyecto
+tags: [secure-coding, seguridad-por-diseno, owasp, testing]
+added: "2026-12-15"
+duration: 60-120 min
+related: [revisor-owasp, threat-modeling-stride, explicador-de-vulnerabilidades]
+learn:
+  - Aplicar seguridad por diseño desde el primer commit.
+  - Escribir tests que verifican controles de seguridad.
+  - Mapear cada control a una categoría de OWASP Top 10:2025.
+howTo:
+  - Elegí la funcionalidad a construir y tu stack.
+  - Escribí vos el código en cada etapa; la IA revisa y repregunta.
+  - Al final pedí el checklist de seguridad del feature.
+example:
+  - role: ia
+    text: "Etapa 2 - autorización. Tu endpoint PATCH /notas/:id ya valida el token. ¿Qué chequeo falta para que un usuario no pueda editar la nota de otro? Escribí el test que lo demuestre antes del código."
+customize:
+  - Cambiá la funcionalidad - subida de archivos, reseteo de contraseña, API de pagos.
+  - Pedí que incluya seguridad de la cadena de suministro (dependencias, CI).
+variables:
+  - key: funcionalidad
+    label: { es: Funcionalidad, en: Feature }
+    default: { es: una API de notas privadas por usuario, en: a per-user private notes API }
+    maxLength: 120
+  - key: stack
+    label: { es: Stack, en: Stack }
+    default: { es: Node.js con TypeScript, en: Node.js with TypeScript }
+    maxLength: 60

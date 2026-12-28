@@ -1,0 +1,41 @@
+title: Katas de algoritmos con pistas progresivas
+summary: Ejercicios de algoritmos adaptados a tu nivel, con un sistema de pistas en 3 niveles y revisión de complejidad al final.
+level: intermedio
+type: ejercicios
+tags: [algoritmos, estructuras-de-datos, complejidad, entrevistas]
+added: "2026-11-20"
+duration: 20-45 min por kata
+related: [tutor-socratico, revisor-de-codigo, entrevista-system-design]
+learn:
+  - Resolver problemas de algoritmos con un método repetible.
+  - Analizar complejidad temporal y espacial (Big O).
+  - Escribir casos borde antes de programar.
+howTo:
+  - Indicá el tema y el nivel de dificultad.
+  - Resolvé la kata en tu editor y pegá tu solución.
+  - Pedí "pista 1", "pista 2" o "pista 3" sólo si la necesitás.
+  - Escribí "siguiente" para una nueva kata un poco más difícil.
+example:
+  - role: ia
+    text: "Kata 1 (fácil): dado un arreglo de enteros, devolvé los índices de dos números que sumen un objetivo. Antes de programar: ¿qué casos borde se te ocurren?"
+  - role: tu
+    text: Arreglo vacío, y que no exista solución.
+  - role: ia
+    text: Bien. Sumá uno más - ¿qué pasa si el mismo número aparece dos veces? Cuando tengas una versión, pegala.
+customize:
+  - Pedí katas estilo entrevista técnica con límite de tiempo.
+  - Elegí un tema (grafos, programación dinámica, strings, ventanas deslizantes).
+  - Pedí que cada kata incluya tests que tengas que hacer pasar.
+variables:
+  - key: lenguaje
+    label: { es: Lenguaje, en: Language }
+    default: { es: JavaScript, en: JavaScript }
+    maxLength: 40
+  - key: tema
+    label: { es: Tema, en: Topic }
+    default: { es: arreglos y hash maps, en: arrays and hash maps }
+    maxLength: 80
+  - key: dificultad
+    label: { es: Dificultad inicial, en: Starting difficulty }
+    default: { es: fácil, en: easy }
+    maxLength: 30

@@ -1,0 +1,31 @@
+title: Explicador de conceptos en 3 niveles
+summary: Cualquier concepto difícil (recursión, punteros, async, closures) explicado en tres niveles de profundidad, con analogía, código y prueba de comprensión.
+level: principiante
+type: explicador
+tags: [conceptos, recursion, async, closures, punteros]
+added: "2026-11-20"
+duration: 10-20 min
+related: [tutor-socratico, traductor-de-lenguajes, katas-con-pistas]
+learn:
+  - Entender de verdad un concepto, no sólo memorizar la definición.
+  - Conectar la intuición con el código real.
+  - Verificar que lo entendiste con preguntas de comprensión.
+howTo:
+  - Escribí el concepto y el lenguaje en las variables.
+  - Leé el nivel 1 y respondé la pregunta antes de pasar al siguiente.
+  - Pedí "otra analogía" si la primera no te cerró.
+example:
+  - role: ia
+    text: "Nivel 1 - una función recursiva es como las muñecas rusas: para abrir la grande, abrís la de adentro, y así hasta la más chica (el caso base). Pregunta - ¿qué pasaría si no existiera la muñeca más chica?"
+customize:
+  - Pedí un diagrama en texto (ASCII) del flujo de ejecución.
+  - Agregá "comparalo con X" para relacionarlo con algo que ya sabés.
+variables:
+  - key: concepto
+    label: { es: Concepto, en: Concept }
+    default: { es: recursión, en: recursion }
+    maxLength: 80
+  - key: lenguaje
+    label: { es: Lenguaje, en: Language }
+    default: { es: JavaScript, en: JavaScript }
+    maxLength: 40

@@ -1,0 +1,22 @@
+title: Cómo aprender con prompts (sin que la IA te haga la tarea)
+summary: El método para usar asistentes de IA como tutores - preguntas antes que respuestas, práctica activa y repaso espaciado.
+sections:
+  - heading: El problema - aprender vs. obtener respuestas
+    paragraphs:
+      - Pedirle a una IA "resolveme esto" te da una solución, pero no te deja el aprendizaje. Los prompts de esta biblioteca hacen lo contrario - le piden a la IA que te pregunte, te dé pistas graduales y te corrija con contraejemplos.
+      - Equivocarte es parte del método. Respondé con tus palabras aunque no estés seguro; así la IA detecta qué parte del concepto falta.
+  - heading: Cómo usar un prompt
+    bullets:
+      - Elegí el idioma (español o inglés) y completá las variables - lenguaje, nivel, tema.
+      - Copialo en una conversación nueva para que no se mezcle con otro contexto.
+      - Escribí el código vos en tu editor; usá la IA para revisar, no para tipear.
+      - Al final pedí un resumen o un checklist y guardalo en tus notas.
+  - heading: Repaso espaciado
+    paragraphs:
+      - Volvé al mismo tema a los 2, 7 y 30 días con el prompt de ejercicios o el explicador. Pedile que arranque con preguntas de repaso sobre lo que viste.
+  - heading: Seguridad y privacidad
+    bullets:
+      - No pegues credenciales, tokens, claves ni datos personales. Reemplazalos por valores ficticios.
+      - No compartas código confidencial de tu empresa sin permiso.
+      - Verificá lo que dice la IA - puede equivocarse con seguridad aparente.
+      - Los prompts de ciberseguridad son sólo para laboratorios propios, CTFs o sistemas con autorización.

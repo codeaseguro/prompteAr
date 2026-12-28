@@ -1,0 +1,32 @@
+title: Pseudocódigo paso a paso
+summary: Escribí tus primeros algoritmos en pseudocódigo - variables, condicionales, bucles y funciones - con ejercicios corregidos y sin pelearte con la sintaxis de un lenguaje.
+level: principiante
+type: ejercicios
+tags: [logica, pseudocodigo, condicionales, bucles]
+added: "2026-12-23"
+order: 2
+duration: 45-60 min
+related: [pensamiento-algoritmico, pruebas-de-escritorio, tutor-socratico]
+learn:
+  - Las estructuras básicas - secuencia, si/sino, mientras, para.
+  - Usar variables, contadores y acumuladores.
+  - Pasar de un enunciado a un algoritmo completo.
+howTo:
+  - Escribí el pseudocódigo en un papel o en cualquier editor de texto.
+  - Pegá tu solución; la IA la revisa como si la ejecutara.
+  - Pedí "pista" si no sabés por dónde empezar.
+example:
+  - role: ia
+    text: "Ejercicio 3 - pedile al usuario 5 números y mostrá cuántos fueron pares. ¿Qué variables vas a necesitar antes de empezar el bucle?"
+  - role: tu
+    text: Una para el número y otra para contar los pares.
+  - role: ia
+    text: Bien. ¿Con qué valor debería empezar el contador, y en qué momento lo aumentás?
+customize:
+  - Pedí el estilo de pseudocódigo de tu curso (PSeInt, estilo libre, en inglés).
+  - Pedí que al final traduzca tus soluciones a Python o JavaScript.
+variables:
+  - key: estilo
+    label: { es: Estilo de pseudocódigo, en: Pseudocode style }
+    default: { es: pseudocódigo en español estilo PSeInt, en: simple English pseudocode }
+    maxLength: 80
