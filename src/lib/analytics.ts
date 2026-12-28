@@ -13,6 +13,7 @@ type EventMap = {
   filtrar: { filtro: "categoria" | "nivel" | "tipo" | "orden" | "guardados"; valor: string };
   buscar: { con_resultados: boolean };
   idioma: { idioma: string };
+  votar: { slug: string; categoria: string; voto: "si" | "no"; desde_ia: boolean };
 };
 
 declare global {

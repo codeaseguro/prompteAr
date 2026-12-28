@@ -7,10 +7,12 @@ import { GalleryCard } from "@/components/GalleryCard";
 import { ArrowLeftIcon } from "@/components/icons";
 import { PromptViewer } from "@/components/PromptViewer";
 import { PromptVisual } from "@/components/PromptVisual";
+import { VoteCard } from "@/components/VoteCard";
 import { CATEGORY_META, LEVEL_LABEL, TYPE_LABEL } from "@/lib/categories";
 import { getPrompt, getPromptsBySlugs, toGalleryItem } from "@/lib/content";
 import { pick } from "@/lib/params";
 import { LangSchema } from "@/lib/schema";
+import { z } from "zod";
 
 type Params = Promise<{ categoria: string; slug: string }>;
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -25,7 +27,10 @@ export default async function PromptPage({ params, searchParams }: { params: Par
   const { categoria, slug } = await params;
   const p = getPrompt(categoria, slug);
   if (!p) notFound();
-  const lang = pick(await searchParams, "lang", LangSchema);
+  const sp = await searchParams;
+  const lang = pick(sp, "lang", LangSchema);
+  // Llegó desde el enlace de cierre que deja la IA (allowlist: sólo "ia").
+  const fromAI = pick(sp, "utm_source", z.literal("ia")) === "ia";
   const item = toGalleryItem(p);
   const m = CATEGORY_META[p.category];
   const related = getPromptsBySlugs(p.related).map((r) => toGalleryItem(r));
@@ -62,6 +67,7 @@ export default async function PromptPage({ params, searchParams }: { params: Par
 
         {/* Columna de acción */}
         <div className="flex flex-col gap-5">
+          {fromAI && <VoteCard slug={p.slug} category={p.category} fromAI highlight />}
           <Link href={`/?categoria=${p.category}`} className="inline-flex w-fit items-center gap-1.5 text-sm text-muted hover:text-fg">
             <ArrowLeftIcon width={16} height={16} /> {m.name}
           </Link>
@@ -85,6 +91,8 @@ export default async function PromptPage({ params, searchParams }: { params: Par
           </div>
 
           <PromptViewer prompt={p.prompt} variables={p.variables} initialLang={lang} slug={p.slug} category={p.category} />
+
+          {!fromAI && <VoteCard slug={p.slug} category={p.category} fromAI={false} />}
 
           <div className="flex flex-col gap-2">
             <Disclosure title="Qué vas a aprender" open items={p.learn} />

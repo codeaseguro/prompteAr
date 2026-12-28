@@ -83,6 +83,21 @@ export function useStoredPromptLang() {
   return { stored, setStored: (l: Lang) => write("promptLang", l) };
 }
 
+// Votos: un voto por prompt y por navegador (evita votos repetidos sin necesidad de cuentas).
+export type Vote = "si" | "no";
+const VotesSchema = z.record(z.string().regex(/^[a-z0-9-]{1,80}$/), z.enum(["si", "no"]));
+const NO_VOTES: Record<string, Vote> = {};
+
+export function useVote(slug: string) {
+  const votes = useSyncExternalStore(
+    subscribe,
+    () => cached("votes", VotesSchema, NO_VOTES),
+    () => NO_VOTES,
+  );
+  const vote = (v: Vote) => write("votes", { ...votes, [slug]: v });
+  return { current: votes[slug] ?? null, vote };
+}
+
 const ThemeSchema = z.enum(["light", "dark"]);
 export type Theme = z.infer<typeof ThemeSchema>;
 
