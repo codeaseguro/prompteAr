@@ -23,6 +23,9 @@ export function PromptViewer({ prompt, variables, initialLang, slug, category }:
   const [override, setOverride] = useState<Lang | null>(initialLang);
   const lang: Lang = override ?? stored ?? "es";
 
+  // INVARIANTE DE SEGURIDAD: los valores de las variables sólo salen de lo que el usuario
+  // escribe en esta pantalla. Nunca se leen de la URL ni de otra fuente: si un enlace pudiera
+  // precargarlos, un atacante podría inyectar instrucciones en el prompt que copia la víctima.
   const [values, setValues] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "copied" | "error">("idle");
   const preRef = useRef<HTMLPreElement>(null);
