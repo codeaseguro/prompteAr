@@ -6,7 +6,7 @@ import { FavoriteButton, ShareButton } from "@/components/FavoriteButton";
 import { GalleryCard } from "@/components/GalleryCard";
 import { ArrowLeftIcon } from "@/components/icons";
 import { PromptViewer } from "@/components/PromptViewer";
-import { PromptVisual } from "@/components/PromptVisual";
+import { BRUTAL_FRAME, PromptVisual } from "@/components/PromptVisual";
 import { VoteCard } from "@/components/VoteCard";
 import { CATEGORY_META, LEVEL_LABEL, TYPE_LABEL } from "@/lib/categories";
 import { getPrompt, getPromptsBySlugs, toGalleryItem } from "@/lib/content";
@@ -41,7 +41,7 @@ export default async function PromptPage({ params, searchParams }: { params: Par
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
         {/* Columna visual */}
         <div className="order-2 flex min-w-0 flex-col gap-4 lg:sticky lg:top-6 lg:order-none">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] ring-1 ring-black/5 sm:aspect-[5/4] sm:rounded-[32px] dark:ring-white/5">
+          <div className={`relative aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[5/4] ${BRUTAL_FRAME}`}>
             <PromptVisual {...item} large />
             <div className="absolute left-4 top-4 flex gap-1.5">
               <CategoryBadge category={p.category} />

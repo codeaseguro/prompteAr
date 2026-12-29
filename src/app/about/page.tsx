@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Prose } from "@/components/Prose";
+import { CODEASEGURO_URL } from "@/lib/brand";
 
 export const metadata: Metadata = { title: "Acerca" };
 
@@ -19,6 +20,15 @@ export default function About() {
       </ul>
       <h2>Sin cuentas</h2>
       <p>No hace falta registrarse. Favoritos y preferencias se guardan sólo en tu navegador.</p>
+      <h2>Quién está detrás</h2>
+      <p>
+        PrompteAr es un proyecto de{" "}
+        <a href={CODEASEGURO_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
+          codeaseguro.dev
+        </a>
+        , con contenido y herramientas para programar con seguridad por diseño. El sitio está construido siguiendo OWASP Top 10:
+        sin cookies de seguimiento, con una política de seguridad de contenido estricta y defensas contra prompt injection.
+      </p>
     </Prose>
   );
 }

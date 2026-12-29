@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>prompteAr</title>
+  <rect width="64" height="64" rx="16" fill="#0EA5E9"/>
+  <path d="M13 19a7 7 0 0 1 7-7h24a7 7 0 0 1 7 7v17a7 7 0 0 1-7 7H31l-9.5 8.5V43H20a7 7 0 0 1-7-7Z" fill="#FFFFFF"/>
+  <path d="M27 23.5a5 5 0 1 1 7.4 4.4c-1.5.8-2.4 1.9-2.4 3.4v.7" fill="none" stroke="#0EA5E9" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="37.2" r="2.5" fill="#F59E0B"/>
+</svg>
