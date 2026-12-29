@@ -1,0 +1,8 @@
+# Todo cambio de contenido, del guard anti prompt injection o del pipeline
+# requiere revisión de la cuenta dueña (activar "Require review from Code Owners"
+# en la protección de la rama main).
+/content/                     @codeaseguro
+/src/lib/content-guard.ts     @codeaseguro
+/src/lib/template.ts          @codeaseguro
+/scripts/                     @codeaseguro
+/.github/                     @codeaseguro

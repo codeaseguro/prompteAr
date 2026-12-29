@@ -17,6 +17,7 @@ import {
   type Guide,
   type Prompt,
 } from "../src/lib/schema.ts";
+import { scanDeep } from "../src/lib/content-guard.ts";
 
 const root = resolve(import.meta.dirname, "..");
 const contentDir = join(root, "content");
@@ -70,6 +71,10 @@ for (const category of CATEGORIES) {
       errors.push(`${where}:\n${fmt(full.error)}`);
       continue;
     }
+    // Defensa contra prompt injection: todo el texto (ficha + prompts) pasa por el guard.
+    for (const f of scanDeep(full.data)) {
+      errors.push(`${where}: [seguridad:${f.rule}] ${f.description} en ${f.path} → "${f.sample}"`);
+    }
     // Las variables usadas en los prompts deben estar declaradas, y viceversa.
     const declared = new Set(full.data.variables.map((v) => v.key));
     for (const lang of LANGS) {
@@ -102,7 +107,10 @@ if (existsSync(guidesDir)) {
     }
     const g = GuideSchema.safeParse({ slug, ...(readYaml(join(guidesDir, file)) as object) });
     if (!g.success) errors.push(`guias/${file}:\n${fmt(g.error)}`);
-    else guides.push(g.data);
+    else {
+      for (const f of scanDeep(g.data)) errors.push(`guias/${file}: [seguridad:${f.rule}] ${f.description} en ${f.path} → "${f.sample}"`);
+      guides.push(g.data);
+    }
   }
 }
 
