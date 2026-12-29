@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Report a security vulnerability (private)
+    url: https://github.com/codeaseguro/prompteAr/security/advisories/new
+    about: Please do NOT open a public issue for security problems. Report them privately here.
+  - name: 🌐 codeaseguro.dev
+    url: https://codeaseguro.dev
+    about: More projects and content about secure-by-design development.

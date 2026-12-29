@@ -1,11 +1,13 @@
-## Qué cambia
+## What changes / Qué cambia
 
-<!-- Describí el prompt o cambio que agregás -->
+<!-- Describe your change. You can write in English or Spanish. -->
 
-## Checklist de seguridad del contenido
+## Content security checklist
 
-- [ ] El prompt no incluye enlaces externos, imágenes, HTML ni texto codificado.
-- [ ] No hay instrucciones ocultas ni caracteres invisibles (lo valida el build, pero revisalo igual).
-- [ ] El prompt no le pide a la IA datos personales, contraseñas ni enviar información a terceros.
-- [ ] Los prompts de ciberseguridad mantienen el marco ético (sólo laboratorios propios, CTFs o sistemas autorizados).
-- [ ] Probé el prompt en al menos un asistente de IA en español y en inglés.
+- [ ] **This PR does not modify prompts or guides** (if checked, skip the rest of this list).
+- [ ] The prompt has no external links, images, HTML or encoded text.
+- [ ] No hidden instructions or invisible characters (the build checks this, but review it anyway).
+- [ ] The prompt doesn't ask the AI for personal data, passwords, or to send information to third parties.
+- [ ] Cybersecurity prompts keep the ethical frame (own labs, CTFs or authorized systems only).
+- [ ] I tested the prompt in at least one AI assistant, in Spanish and English.
+- [ ] I agree to license prompt/guide contributions under CC BY 4.0.

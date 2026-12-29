@@ -1,0 +1,65 @@
+name: 💡 Propose a new prompt
+description: Suggest a new learning prompt for PrompteAr.
+title: "[New prompt]: "
+labels: ["new-prompt"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing! 🙌 You can write in English or Spanish. / Podés escribir en español o inglés.
+        Good prompts make the AI **teach** (questions, progressive hints), not just give answers.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Programming logic (logica)
+        - Programming (programacion)
+        - Software architecture (arquitectura)
+        - Cybersecurity (ciberseguridad)
+        - DevOps / Cloud / Data (devops-datos)
+        - Other / new category
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Level
+      options: [Beginner, Intermediate, Advanced]
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options: [Tutor, Exercises, Code review, Interview, Project, CTF, Explainer]
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Learning goal
+      description: What will the learner be able to do after using this prompt?
+    validations:
+      required: true
+  - type: textarea
+    id: draft
+    attributes:
+      label: Prompt draft
+      description: Your draft (one language is fine; we'll help with the translation). Use {{variable}} for customizable parts.
+      render: markdown
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: The prompt has no external links, images, HTML or encoded text.
+          required: true
+        - label: It doesn't ask the learner for personal data or credentials.
+          required: true
+        - label: Cybersecurity prompts stay within an ethical frame (own labs, CTFs or authorized systems only).
+          required: true
+        - label: I agree to license this contribution under CC BY 4.0.
+          required: true
