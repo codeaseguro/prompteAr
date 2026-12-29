@@ -1,45 +1,43 @@
 import Link from "next/link";
 import { LEVEL_LABEL } from "@/lib/categories";
 import type { GalleryItem } from "@/lib/content";
+import { BRUTAL_FRAME, paletteFor } from "@/lib/visual";
 import { CardActions } from "./CardActions";
 import { CategoryBadge, NewBadge } from "./CategoryBadge";
-import { PromptVisual } from "./PromptVisual";
 
+/**
+ * Tarjeta neo-brutalista: color sólido, borde negro grueso y sombra dura que se
+ * "levanta" al pasar el mouse y se "hunde" al hacer clic.
+ */
 export function GalleryCard({ item }: { item: GalleryItem }) {
+  const { tile } = paletteFor(item.category, item.variant);
   return (
-    <article className="group relative aspect-[5/4] overflow-hidden rounded-[28px] bg-surface-2 ring-1 ring-black/5 transition duration-300 hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-black/20 dark:ring-white/5">
-      <div className="absolute inset-0 transition duration-500 group-hover:scale-[1.03]">
-        <PromptVisual {...item} />
+    <article
+      className={`group relative flex min-h-[210px] flex-col gap-4 rounded-2xl p-5 sm:min-h-[250px] sm:gap-5 text-neutral-950 transition-[transform,box-shadow] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_0_#0a0a0a] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_0_#0a0a0a] dark:hover:shadow-[9px_9px_0_0_#f5f5f4] dark:active:shadow-[2px_2px_0_0_#f5f5f4] ${BRUTAL_FRAME} ${tile}`}
+    >
+      <div className="pointer-events-none flex min-h-9 flex-wrap items-start gap-1.5 pr-32">
+        <CategoryBadge category={item.category} />
+        {item.isNew && <NewBadge />}
       </div>
 
-      {/* Degradado inferior para legibilidad del título sobre cualquier paleta */}
-      <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-black/75 via-black/35 to-transparent" />
+      <div className="min-w-0">
+        <p className="mb-2 truncate font-mono text-xs font-bold opacity-70">$ prompt --{item.slug}</p>
+        <h3 className="text-2xl font-black leading-[1.05] tracking-tight sm:text-[26px]">{item.title}</h3>
+      </div>
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-4">
-        <div className="flex flex-wrap gap-1.5">
-          <CategoryBadge category={item.category} />
-          {item.isNew && <NewBadge />}
-        </div>
+      <div className="mt-auto flex items-center justify-between gap-3 border-t-[3px] border-dashed border-neutral-950 pt-3 font-mono text-[11px] font-bold uppercase tracking-wide">
+        <span>{LEVEL_LABEL[item.level]} · {item.duration}</span>
+        <span className="rounded-md border-2 border-neutral-950 bg-white px-1.5 py-0.5">ES/EN</span>
       </div>
 
       {/* Toda la tarjeta es el enlace; las acciones quedan por encima (z-20). */}
       <Link
         href={`/prompts/${item.category}/${item.slug}`}
         aria-label={item.title}
-        className="absolute inset-0 z-[5] rounded-[28px] focus-visible:outline-offset-[-3px]"
+        className="absolute inset-0 z-[5] rounded-2xl focus-visible:outline-offset-4"
       />
 
-      <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-10 flex items-end justify-between gap-3 p-4">
-        <div className="min-w-0">
-          <h3 className="text-[17px] font-semibold leading-tight tracking-tight text-white">{item.title}</h3>
-          <p className="mt-1 text-xs text-white/70">
-            {LEVEL_LABEL[item.level]} · {item.duration} · ES/EN
-          </p>
-        </div>
-      </div>
-
-      {/* Acciones: visibles siempre en táctil, al hover/focus en desktop */}
-      <div className="absolute right-3 top-3 z-20 transition-opacity duration-200 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-within:opacity-100">
+      <div className="absolute right-3 top-3 z-20">
         <CardActions item={item} />
       </div>
     </article>

@@ -9,7 +9,7 @@ import { toast } from "@/lib/toast";
 import { BookmarkIcon, CheckIcon, CopyIcon, ShareIcon } from "./icons";
 
 const btn =
-  "grid size-9 place-items-center rounded-full bg-black/45 text-white backdrop-blur-md transition hover:bg-black/70 focus-visible:bg-black/70";
+  "grid size-9 place-items-center rounded-lg border-2 border-neutral-950 bg-white text-neutral-950 shadow-[2px_2px_0_0_#0a0a0a] transition-[transform,box-shadow] duration-100 hover:-translate-y-px active:translate-x-0.5 active:translate-y-0.5 active:shadow-none";
 
 export function CardActions({ item }: { item: GalleryItem }) {
   const { isFavorite, toggle } = useFavorites();

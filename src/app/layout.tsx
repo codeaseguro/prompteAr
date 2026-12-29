@@ -14,10 +14,13 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: { default: "prompteAr — Prompts para aprender programación, arquitectura y ciberseguridad", template: "%s — prompteAr" },
-  applicationName: "prompteAr",
+  title: { default: "PrompteAr — Prompts estructurados para aprender", template: "%s — PrompteAr" },
+  applicationName: "PrompteAr",
+  authors: [{ name: "codeaseguro", url: "https://codeaseguro.dev" }],
+  creator: "codeaseguro",
+  publisher: "codeaseguro.dev",
   description:
-    "Biblioteca de prompts para aprender programación, arquitectura de software, ciberseguridad y DevOps con IA. Cada prompt en español e inglés.",
+    "PrompteAr: prompts estructurados para aprender con IA. Programación, arquitectura, ciberseguridad, DevOps y más, en español e inglés.",
   referrer: "strict-origin-when-cross-origin",
 };
 

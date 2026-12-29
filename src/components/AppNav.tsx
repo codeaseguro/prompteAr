@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import type { MouseEvent, ReactNode } from "react";
+import { CODEASEGURO_URL } from "@/lib/brand";
 import { useFavorites } from "@/lib/storage";
 import { BookIcon, BookmarkIcon, HomeIcon, InfoIcon, SearchIcon } from "./icons";
 import { ThemeToggle } from "./ThemeToggle";
@@ -30,12 +31,22 @@ function useNavState() {
   };
 }
 
+/** Isotipo de prompteAr: globo de diálogo con "?" (mismo diseño que src/app/icon.svg). */
+export function BrandMark({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 64" aria-hidden className={className}>
+      <rect width="64" height="64" rx="16" fill="#0EA5E9" />
+      <path d="M13 19a7 7 0 0 1 7-7h24a7 7 0 0 1 7 7v17a7 7 0 0 1-7 7H31l-9.5 8.5V43H20a7 7 0 0 1-7-7Z" fill="#FFFFFF" />
+      <path d="M27 23.5a5 5 0 1 1 7.4 4.4c-1.5.8-2.4 1.9-2.4 3.4v.7" fill="none" stroke="#0EA5E9" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="32" cy="37.2" r="2.5" fill="#F59E0B" />
+    </svg>
+  );
+}
+
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <Link href="/" aria-label="prompteAr, inicio" className="flex items-center gap-2.5">
-      <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-xl bg-linear-to-br from-amber-300 to-violet-500 font-mono text-[11px] font-bold text-neutral-950">
-        {"</>"}
-      </span>
+      <BrandMark className="size-9 shrink-0" />
       {!compact && (
         <span className="text-xl font-semibold tracking-tight">
           prompte<span className="text-sky-400">Ar</span>
@@ -93,7 +104,14 @@ export function SideNav() {
       </nav>
       <div className="flex flex-col gap-3 px-1">
         <ThemeToggle />
-        <p className="hidden text-xs text-muted xl:block">by codeaseguro</p>
+        <a
+          href={CODEASEGURO_URL}
+          target="_blank" rel="noopener noreferrer"
+          title="Un proyecto de codeaseguro.dev"
+          className="hidden text-xs text-muted underline-offset-4 hover:text-fg hover:underline xl:block"
+        >
+          by <span className="font-semibold">codeaseguro.dev</span> ↗
+        </a>
       </div>
     </aside>
   );
