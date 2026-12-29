@@ -16,6 +16,17 @@ export function SiteFooter() {
             </a>{" "}
             · seguridad por diseño.
           </p>
+          <p className="text-xs">
+            Código bajo licencia MIT · Prompts bajo{" "}
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/deed.es"
+              target="_blank"
+              rel="noopener noreferrer license"
+              className="underline underline-offset-4 hover:text-fg"
+            >
+              CC BY 4.0
+            </a>
+          </p>
         </div>
         <nav aria-label="Pie de página" className="flex flex-wrap gap-4">
           <Link href="/guias" className="hover:text-fg">Guías</Link>

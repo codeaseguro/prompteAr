@@ -20,6 +20,15 @@ export default function About() {
       </ul>
       <h2>Sin cuentas</h2>
       <p>No hace falta registrarse. Favoritos y preferencias se guardan sólo en tu navegador.</p>
+      <h2>Licencia</h2>
+      <p>
+        Los prompts y guías se publican bajo{" "}
+        <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer license" className="underline underline-offset-4">
+          Creative Commons Atribución 4.0 (CC BY 4.0)
+        </a>
+        : podés compartirlos y adaptarlos, incluso con fines comerciales, citando a PrompteAr y codeaseguro. El código de la
+        aplicación es de código abierto bajo licencia MIT.
+      </p>
       <h2>Quién está detrás</h2>
       <p>
         PrompteAr es un proyecto de{" "}
