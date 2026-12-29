@@ -1,0 +1,45 @@
+name: ✏️ Improve an existing prompt
+description: Report a problem or suggest an improvement for a prompt.
+title: "[Prompt improvement]: "
+labels: ["prompt-improvement"]
+body:
+  - type: markdown
+    attributes:
+      value: You can write in English or Spanish. / Podés escribir en español o inglés.
+  - type: input
+    id: url
+    attributes:
+      label: Prompt URL
+      placeholder: https://promptear.codeaseguro.dev/prompts/logica/pensamiento-algoritmico
+    validations:
+      required: true
+  - type: dropdown
+    id: lang
+    attributes:
+      label: Language version
+      options: [Spanish (ES), English (EN), Both]
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong or could be better?
+      description: E.g. the AI gives away the answer, skips steps, the translation is off…
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+  - type: input
+    id: ai
+    attributes:
+      label: AI assistant you tested with
+      placeholder: e.g. Claude, ChatGPT, Gemini
+  - type: checkboxes
+    id: license
+    attributes:
+      label: License
+      options:
+        - label: I agree to license my suggested text under CC BY 4.0.
+          required: true
