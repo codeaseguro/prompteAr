@@ -23,3 +23,9 @@ BASE_URL=http://localhost:3000 npm run check:headers   # con el server corriendo
 Las categorías válidas son `logica`, `programacion`, `arquitectura`, `ciberseguridad` y `devops-datos`.
 
 La seguridad está documentada en [SECURITY.md](SECURITY.md).
+
+## Licencia
+- **Código:** [MIT](LICENSE). Usalo, modificalo y redistribuilo libremente, manteniendo el aviso de copyright.
+- **Prompts y guías** (`content/`): [CC BY 4.0](content/LICENSE.md). Podés compartirlos y adaptarlos, incluso con fines comerciales, citando a PrompteAr y codeaseguro.
+
+Al contribuir por pull request aceptás publicar tu aporte bajo estas mismas licencias.
